@@ -29,6 +29,17 @@
     el.querySelector('.code').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
   });
 
+  // Email links do nothing on computers without a mail app, so a click also copies the address and says so.
+  const toast = document.createElement('div'); toast.className = 'toast'; toast.setAttribute('role', 'status'); document.body.append(toast);
+  let toastTimer = 0;
+  $$('a[href^="mailto:"]').forEach(a => a.addEventListener('click', async () => {
+    const mail = a.href.slice(7).split('?')[0];
+    let copied = true;
+    try { await navigator.clipboard.writeText(mail); } catch (e) { copied = false; }
+    toast.textContent = copied ? `Email address copied: ${mail}` : `Email us at ${mail}`;
+    toast.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('on'), 6000);
+  }));
+
   // Light that follows the pointer on cards and the footer wordmark.
   $$('.cell').forEach(c => c.addEventListener('pointermove', e => {
     const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
