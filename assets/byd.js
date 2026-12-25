@@ -29,33 +29,6 @@
     el.querySelector('.code').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
   });
 
-  // Custom cursor; links that leave the site can show a short label (data-cursor).
-  if (fine && !reduced) {
-    root.classList.add('has-cur');
-    const dot = $('.cur'), ring = $('.ring');
-    let x = -100, y = -100, rx = x, ry = y;
-    addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; dot.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`; });
-    (function loop() { rx += (x - rx) * .18; ry += (y - ry) * .18; ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
-    document.addEventListener('pointerover', e => {
-      const el = e.target.closest('a,button');
-      ring.className = 'ring' + (el ? (el.dataset.cursor ? ' label' : ' hover') : '');
-      ring.textContent = el?.dataset.cursor || '';
-    });
-    // Magnetic buttons.
-    $$('.mag').forEach(b => {
-      b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; });
-      b.addEventListener('pointerleave', () => b.style.transform = '');
-    });
-    // Nav links scramble briefly on hover.
-    const G = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*';
-    $$('.nav a.l').forEach(a => {
-      const text = a.textContent;
-      a.addEventListener('pointerenter', () => { let f = 0; const id = setInterval(() => {
-        a.textContent = [...text].map((ch, k) => k < f / 2 ? ch : G[Math.random() * G.length | 0]).join('');
-        if (++f > text.length * 2) { clearInterval(id); a.textContent = text; } }, 28); });
-    });
-  }
-
   // Light that follows the pointer on cards and the footer wordmark.
   $$('.cell').forEach(c => c.addEventListener('pointermove', e => {
     const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
@@ -89,6 +62,7 @@
   window.BYD.scrollTo = (target, opts) => lenis ? lenis.scrollTo(target, opts) : document.querySelector(target)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const id = a.getAttribute('href'); if (id.length < 2 || !$(id)) return;
-    e.preventDefault(); window.BYD.scrollTo(id); history.replaceState(null, '', id);
+    // Lenis ignores scroll-margin-top, so leave room for the menu here too.
+    e.preventDefault(); window.BYD.scrollTo(id, { offset: -(parseFloat(getComputedStyle($(id)).scrollMarginTop) || 0) }); history.replaceState(null, '', id);
   }));
 })();

@@ -22,7 +22,7 @@
     if (!gl) { root.classList.add('low'); return; }
     const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
     // Hash without sin(): sin-based hashes break into visible blocks on some GPUs.
-    const fs = `precision highp float;uniform vec2 r;uniform float t;uniform vec2 m;uniform vec3 c;
+    const fs = `precision highp float;uniform vec2 r;uniform float t;uniform vec2 m;uniform vec3 c;uniform float l;
     float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
     float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
     float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<3;i++){v+=a*n(p);p*=2.;a*=.5;}return v;}
@@ -39,7 +39,9 @@
       vec3 col=c*rib*gl2*.95+vec3(1.)*(rib*rib*.12+edge*w);
       col*=smoothstep(1.05,.05,length(uv*vec2(.75,1.25)));
       col+=(h(gl_FragCoord.xy+fract(t)*97.)-.5)*.03;
-      gl_FragColor=vec4(col,1.);}`;
+      // Light mode: the same ribbons as a tint on paper.
+      vec3 lit=mix(vec3(.965,.965,.953),mix(c,vec3(1.),.25),clamp(max(col.r,max(col.g,col.b)),0.,1.)*.75);
+      gl_FragColor=vec4(mix(col,lit,l),1.);}`;
     const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
     const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { root.classList.add('low'); return; }
@@ -47,7 +49,7 @@
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const U = k => gl.getUniformLocation(pr, k), uR = U('r'), uT = U('t'), uM = U('m'), uC = U('c');
+    const U = k => gl.getUniformLocation(pr, k), uR = U('r'), uT = U('t'), uM = U('m'), uC = U('c'), uL = U('l'), lightMode = matchMedia('(prefers-color-scheme: light)');
     let mx = innerWidth * .6, my = innerHeight * .4, sx = mx, sy = my, visible = true;
     addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
     new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(c);
@@ -59,14 +61,14 @@
       if (visible) {
         sx += (mx - sx) * .06; sy += (my - sy) * .06;
         gl.uniform2f(uR, c.width, c.height); gl.uniform1f(uT, (now - t0) / 1000);
-        gl.uniform2f(uM, sx * dpr, c.height - sy * dpr); gl.uniform3fv(uC, colour);
+        gl.uniform2f(uM, sx * dpr, c.height - sy * dpr); gl.uniform3fv(uC, colour); gl.uniform1f(uL, lightMode.matches ? 1 : 0);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
       requestAnimationFrame(frame);
     })(t0);
   })();
 
-  // ---- Intro: a short count on the first visit, then the headline rises in letter by letter. ----
+  // ---- Intro: the headline rises in letter by letter. ----
   $$('#h1 .line').forEach(line => {
     const walk = n => [...n.childNodes].forEach(ch => {
       if (ch.nodeType !== 3) return walk(ch);
@@ -82,14 +84,11 @@
     walk(line);
   });
   const intro = () => {
-    $('#loader')?.classList.add('done');
     if (!window.gsap || reduced) { $$('#h1 .ch, .hero .rv').forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; }); return; }
     gsap.to('#h1 .ch', { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: .022, delay: .15 });
     gsap.to('.hero .rv', { y: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: .1, delay: .55 });
   };
-  let seen = true; try { seen = sessionStorage.getItem('byd-seen') === '1'; sessionStorage.setItem('byd-seen', '1'); } catch (e) {}
-  if (seen || reduced || !window.gsap) { $('#loader')?.remove(); intro(); }
-  else { const o = { v: 0 }; gsap.to(o, { v: 100, duration: .6, ease: 'power2.inOut', onUpdate: () => $('#count').textContent = Math.round(o.v), onComplete: intro }); }
+  intro();
 
   // ---- Statement: words light up as you scroll. ----
   const mani = $('#mani');

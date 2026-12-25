@@ -6,7 +6,9 @@
 <title>CashTrack: Expense Tracker | Builds By YD</title>
 <meta name="description" content="Know where every dollar goes. A clean, private expense tracker: snap a receipt and the amount, date and store fill in, set budgets, and put bills on autopilot. No bank login, no account.">
 <link rel="canonical" href="https://buildsbyyd.com/cashtrack/">
-<meta name="theme-color" content="#050608">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#050608" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Builds By YD">
 <meta property="og:title" content="CashTrack: Expense Tracker">
@@ -19,13 +21,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/byd.css?v=5">
+<link rel="stylesheet" href="../assets/byd.css?v=8">
 <script>document.documentElement.className='js'</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CashTrack: Expense Tracker","operatingSystem":"Android","applicationCategory":"FinanceApplication","description":"A clean, private expense tracker: receipt scanning, budgets and recurring bills. No bank login, no account.","url":"https://buildsbyyd.com/cashtrack/","publisher":{"@type":"Organization","name":"Builds By YD","email":"support@buildsbyyd.com"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://play.google.com/store/apps/details?id=com.gbs.cashtrack"}</script>
 </head>
 <body style="--accent:#ffbb33">
 <a class="skip" href="#main">Skip to content</a>
-<div class="cur" aria-hidden="true"></div><div class="ring" aria-hidden="true"></div>
 
 <nav class="nav" aria-label="Main"><div class="in">
   <a class="brand" href="../"><img src="../assets/img/logo-128.webp" alt="" width="26" height="26">Builds By YD</a>
@@ -43,7 +44,7 @@
       <p class="lead">A clean, private expense tracker. Log a coffee or a monthly bill in seconds and see exactly where your money goes. No bank login, no account.</p>
       <div class="meta"><span class="badge live">Live</span><span class="badge">Personal finance</span><span class="badge">Free on Google Play</span></div>
       <div class="get">
-        <a class="play" data-cursor="Play" href="https://play.google.com/store/apps/details?id=com.gbs.cashtrack" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 2.3 13.3 12l-9.7 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#ffce00" d="m16.6 15.3-3.3-3.3 3.3-3.3 3.7 2.1c1 .6 1 1.9 0 2.5z"/><path fill="#ff3a44" d="M16.6 15.3 13.3 12l-9.7 9.7c.4.2.9.2 1.4-.1z"/><path fill="#00f076" d="M16.6 8.7 5 2.4c-.5-.3-1-.3-1.4-.1l9.7 9.7z"/></svg><span><small>GET IT ON</small><strong>Google Play</strong></span></a>
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.gbs.cashtrack" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 2.3 13.3 12l-9.7 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#ffce00" d="m16.6 15.3-3.3-3.3 3.3-3.3 3.7 2.1c1 .6 1 1.9 0 2.5z"/><path fill="#ff3a44" d="M16.6 15.3 13.3 12l-9.7 9.7c.4.2.9.2 1.4-.1z"/><path fill="#00f076" d="M16.6 8.7 5 2.4c-.5-.3-1-.3-1.4-.1l9.7 9.7z"/></svg><span><small>GET IT ON</small><strong>Google Play</strong></span></a>
         <span class="qr" data-qr="https://play.google.com/store/apps/details?id=com.gbs.cashtrack"><span class="code" role="img" aria-label="QR code for CashTrack on Google Play"></span>Scan to get it<br>on your phone</span>
       </div>
     </div>
@@ -79,8 +80,35 @@
       <figure><img src="../assets/img/app/cashtrack-3.jpg" alt="Yearly report with a month-by-month bar chart" loading="lazy"></figure>
     </div>
     <div class="premium rv">
-      <div><div class="kick" style="color:var(--accent)">CashTrack Premium</div><h3>Go further when you're ready.</h3><p>Everything above is free. Premium is a one-time unlock for power users.</p></div>
-      <ul><li>Unlimited categories</li><li>Export reports to CSV and PDF</li><li>Automatic, scheduled backups</li><li>80+ premium category icons</li><li>Custom icon colors</li></ul>
+      <div><div class="kick" style="color:var(--acc-text)">CashTrack Premium</div><h3>Go further when you're ready.</h3><p>Premium is a one-time purchase, no subscription.</p></div>
+      <table class="cmp">
+        <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Free</th><th scope="col">Premium</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Expenses, receipt photos and auto-fill</th><td>✓<span class="sr">Yes</span></td><td>✓<span class="sr">Yes</span></td></tr>
+        <tr><th scope="row">Monthly and category budgets</th><td>✓<span class="sr">Yes</span></td><td>✓<span class="sr">Yes</span></td></tr>
+        <tr><th scope="row">Recurring bills</th><td>✓<span class="sr">Yes</span></td><td>✓<span class="sr">Yes</span></td></tr>
+        <tr><th scope="row">Yearly reports and charts</th><td>✓<span class="sr">Yes</span></td><td>✓<span class="sr">Yes</span></td></tr>
+        <tr><th scope="row">Manual backup with receipts</th><td>✓<span class="sr">Yes</span></td><td>✓<span class="sr">Yes</span></td></tr>
+        <tr><th scope="row">Categories</th><td>Up to 12</td><td>Unlimited</td></tr>
+        <tr><th scope="row">Icons and colors</th><td>Standard</td><td>80+ more, any color</td></tr>
+        <tr><th scope="row">Export to CSV and PDF</th><td><span class="no" aria-hidden="true">–</span><span class="sr">No</span></td><td>✓<span class="sr">Yes</span></td></tr>
+        <tr><th scope="row">Automatic backups</th><td><span class="no" aria-hidden="true">–</span><span class="sr">No</span></td><td>✓<span class="sr">Yes</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding:60px 0 20px" aria-labelledby="faq">
+  <div class="wrap">
+    <div class="kick rv">Questions</div>
+    <h2 class="h2 rv" id="faq" style="margin-top:14px">Good to <span class="serif">know.</span></h2>
+    <div class="faq rv">
+      <details><summary>Is CashTrack free?</summary><p>Yes. Tracking, budgets, recurring bills and reports are free, with up to 12 categories. Premium is optional and you pay once, not every month.</p></details>
+      <details><summary>Do I have to connect my bank?</summary><p>No. There's no bank login and no account. You add expenses yourself, or snap a receipt and let the app fill in the details.</p></details>
+      <details><summary>Where is my data kept?</summary><p>On your phone. Receipts are read on the phone too. Backups go where you choose to save them.</p></details>
+      <details><summary>Can I move everything to a new phone?</summary><p>Yes. Save a backup in Settings, which includes your receipt photos, then import that file on the new phone. It's free.</p></details>
+      <details><summary>Which phones does it work on?</summary><p>Android phones running Android 8.0 or newer. There's no iPhone version right now.</p></details>
     </div>
   </div>
 </section>
@@ -90,7 +118,7 @@
     <img class="icon rv" src="../assets/img/icon-cashtrack.webp" alt="" width="84" height="84">
     <h2 class="h2 rv">Get <span class="serif">CashTrack</span> today.</h2>
     <div class="get rv">
-      <a class="play" data-cursor="Play" href="https://play.google.com/store/apps/details?id=com.gbs.cashtrack" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 2.3 13.3 12l-9.7 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#ffce00" d="m16.6 15.3-3.3-3.3 3.3-3.3 3.7 2.1c1 .6 1 1.9 0 2.5z"/><path fill="#ff3a44" d="M16.6 15.3 13.3 12l-9.7 9.7c.4.2.9.2 1.4-.1z"/><path fill="#00f076" d="M16.6 8.7 5 2.4c-.5-.3-1-.3-1.4-.1l9.7 9.7z"/></svg><span><small>GET IT ON</small><strong>Google Play</strong></span></a>
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.gbs.cashtrack" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 2.3 13.3 12l-9.7 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#ffce00" d="m16.6 15.3-3.3-3.3 3.3-3.3 3.7 2.1c1 .6 1 1.9 0 2.5z"/><path fill="#ff3a44" d="M16.6 15.3 13.3 12l-9.7 9.7c.4.2.9.2 1.4-.1z"/><path fill="#00f076" d="M16.6 8.7 5 2.4c-.5-.3-1-.3-1.4-.1l9.7 9.7z"/></svg><span><small>GET IT ON</small><strong>Google Play</strong></span></a>
       <span class="qr" data-qr="https://play.google.com/store/apps/details?id=com.gbs.cashtrack"><span class="code" role="img" aria-label="QR code for CashTrack on Google Play"></span>Scan to get it<br>on your phone</span>
       <a class="btn g" href="../#apps">See all apps</a>
     </div>
@@ -116,7 +144,7 @@
 <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="../assets/vendor/lenis.min.js" defer></script>
 <script src="../assets/vendor/qrcode.min.js" defer></script>
-<script src="../assets/byd.js?v=4" defer></script>
+<script src="../assets/byd.js?v=7" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bfcc21a4f3fb4233bb3e42aa8645f0d5"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
