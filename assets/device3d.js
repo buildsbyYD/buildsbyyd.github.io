@@ -115,6 +115,6 @@ export async function init({ stage, canvas, apps, current, colour }) {
         })
         .to(state, { dip: 0, lean: 0, duration: .7, ease: 'power3.out' });
     },
-    shot(i, j) { if (i === shown && !apps[i].tv) setScreen(pScreen, apps[i].shots[j], PA, true, true); },
+    shot(i, j) { const t = apps[i].tv; if (i === shown) setScreen(t ? tScreen : pScreen, apps[i].shots[j], t ? TA : PA, !t, true); },
   };
 }
