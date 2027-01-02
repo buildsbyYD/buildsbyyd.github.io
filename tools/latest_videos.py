@@ -1,4 +1,4 @@
-"""Puts the newest YouTube videos into index.html, between the videos:start and videos:end comments.
+"""Puts the newest YouTube videos into apps/index.html, between the videos:start and videos:end comments.
 Run by .github/workflows/videos.yml once a day. Self-check: python tools/latest_videos.py --test"""
 import html, re, sys, urllib.request
 import xml.etree.ElementTree as ET
@@ -22,7 +22,7 @@ def fill(page, items):
     new, n = re.subn(r'(<!-- videos:start[^>]*-->).*?( *<!-- videos:end -->)',
                      lambda m: m[1] + '\n' + '\n'.join(items) + '\n' + m[2], page, flags=re.S)
     if n != 1:
-        raise SystemExit('videos markers not found in index.html')
+        raise SystemExit('videos markers not found in apps/index.html')
     return new
 
 
@@ -39,7 +39,7 @@ else:
     items = cards(urllib.request.urlopen(FEED, timeout=30).read())
     if not items:
         raise SystemExit('no videos in the feed, page left as it is')
-    with open('index.html', encoding='utf-8', newline='') as f:
+    with open('apps/index.html', encoding='utf-8', newline='') as f:
         page = f.read()
-    with open('index.html', 'w', encoding='utf-8', newline='') as f:
+    with open('apps/index.html', 'w', encoding='utf-8', newline='') as f:
         f.write(fill(page, items))

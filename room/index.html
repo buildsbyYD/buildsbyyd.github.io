@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My room | Builds By YD</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0b10">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"../assets/vendor/three.module.min.js"}}</script>
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow:hidden;background:#0d0b10;color:#f6f3ee;font:16px/1.5 Geist,system-ui,sans-serif}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:0}#c.drag{cursor:grabbing}#c.hot{cursor:pointer}
+button,.go{font:inherit;color:inherit;cursor:pointer;border:1px solid rgba(255,255,255,.18);background:rgba(16,13,18,.76);border-radius:999px;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+button:hover,.go:hover{border-color:rgba(255,255,255,.45)}.go{background:#f6f3ee;color:#15110d;font-weight:600}:focus-visible{outline:2px solid #ffbb33;outline-offset:3px}
+#top{position:fixed;top:max(16px,env(safe-area-inset-top));left:18px;right:18px;display:flex;gap:10px;align-items:center;justify-content:space-between;pointer-events:none}#top>*{pointer-events:auto}#top a{white-space:nowrap;color:#d8d2c8;text-decoration:none;font-size:14px;padding:10px 0;text-shadow:0 1px 10px #000}#top div{display:flex;gap:8px}
+#card{position:fixed;left:18px;right:18px;bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:18px;align-items:flex-end;justify-content:space-between;pointer-events:none}
+#say{max-width:540px;background:rgba(14,11,16,.86);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:18px 22px}#say h1,#say h2{font-size:clamp(26px,3.6vw,44px);letter-spacing:-.04em;line-height:1.08;font-weight:600}#say i{font-family:'Instrument Serif',serif;font-weight:400}#say p{color:#fff;margin-top:8px;font-size:19px;line-height:1.45}
+#left{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}#back{pointer-events:auto;background:#ffbb33;border-color:#ffbb33;color:#15110d;font-weight:600}#back[hidden]{display:none}
+.film img,.film iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}.film img{filter:brightness(.4)}.film iframe{opacity:0;transition:opacity .35s}.film.ready iframe{opacity:1}.film.snow:not(.ready){background:none}.film.snow:not(.ready) img{display:none}.film.snow p{text-shadow:0 0 14px #000,0 0 5px #000}.film.ready p{display:none}.film p{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;gap:20px;align-items:center;justify-content:center;font-size:38px;color:#fff}.film i{width:74px;height:74px;border-radius:50%;border:8px solid rgba(255,255,255,.25);border-top-color:#ffbb33;animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
+.film{overflow:hidden;position:fixed;left:0;top:0;border:0;transform-origin:0 0;background:#000;visibility:hidden}
+#nav{position:fixed;top:max(16px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:6px}#nav button[aria-pressed=true]{background:#f6f3ee;color:#15110d}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .42s}#fade.on{opacity:1}
+#tip{position:fixed;left:0;top:0;background:#15110d;color:#fff;font-size:15px;padding:5px 11px;border-radius:9px;pointer-events:none;white-space:nowrap}
+#acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;pointer-events:auto}
+#list{position:fixed;z-index:9;top:14px;right:14px;bottom:14px;width:min(400px,calc(100vw - 28px));overflow:auto;overscroll-behavior:contain;padding:22px 26px 26px 54px;border-radius:6px;color:#2a241d;background:linear-gradient(90deg,transparent 38px,#d98d84 38px 40px,transparent 40px),repeating-linear-gradient(#f7f0df 0 35px,#d9dfe2 35px 36px);background-attachment:local;box-shadow:0 24px 70px rgba(0,0,0,.55);transform:translateX(calc(100% + 30px)) rotate(3deg);visibility:hidden;transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility .38s}#list.on{transform:none;visibility:visible}
+#list .top{display:flex;align-items:center;justify-content:space-between;gap:12px}#list h2{margin:0;font:italic 400 38px/1.1 "Instrument Serif",serif;letter-spacing:-.01em}#list p{margin:4px 0 12px;font-size:17px;color:#5b5044}#list .bar{height:8px;border-radius:9px;background:#d8ccb2}#list .bar i{display:block;height:100%;border-radius:9px;background:#b8442f}#list h3{margin:22px 0 2px;font:italic 400 25px/1.2 "Instrument Serif",serif;color:#b8442f}#list ul{list-style:none;margin:0;padding:0}
+#list button{background:none;border:0;border-radius:4px;color:#2a241d;backdrop-filter:none;box-shadow:none}#list li button{display:block;width:100%;min-height:44px;padding:8px 6px 8px 34px;text-align:left;font-size:18px;position:relative}#list li button::before{content:"";position:absolute;left:4px;top:14px;width:15px;height:15px;border:2px solid #6d6152;border-radius:3px}#list li button:hover{background:rgba(184,68,47,.1)}#list .got{color:#857a6b;text-decoration:line-through;text-decoration-color:#b8442f;text-decoration-thickness:2px}#list li .got::after{content:"";position:absolute;left:9px;top:10px;width:7px;height:14px;border:solid #b8442f;border-width:0 3px 3px 0;transform:rotate(40deg)}#list .x{min-height:44px;padding:0 16px;background:#2a241d;color:#f7f0df;border-radius:99px;font-size:16px}@media(prefers-reduced-motion:reduce){#list{transition:none}}
+@media(max-width:1000px){#nav{top:calc(max(16px,env(safe-area-inset-top)) + 54px);left:0;right:0;transform:none;overflow-x:auto;padding:2px 14px;scrollbar-width:none}#nav button{padding:0 14px;font-size:14px;flex:none}}
+@media(max-width:700px){#say{padding:14px 16px}#say p{font-size:17px}#acts button,#acts .go{padding:0 14px;font-size:15px}#top{gap:6px;left:14px;right:14px}#top button{padding:0 12px;font-size:14px}#card{flex-direction:column;align-items:stretch;gap:12px}#acts{justify-content:flex-start}}
+#start{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:start;gap:16px;padding:24px;background:rgba(5,5,10,.72)}#start h1{font-size:clamp(50px,10vw,104px)}#start h1{margin:0;line-height:1;letter-spacing:-.04em;font-weight:600}#start i{font-family:'Instrument Serif',serif;font-weight:400}#start p{margin:0;max-width:440px;font-size:20px}#start div{display:flex;flex-wrap:wrap;gap:10px}#loud{background:#ffbb33;border-color:#ffbb33;color:#15110d;font-weight:600}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="A 3D room full of things to touch. The What's in here button lists them all."></canvas>
+<div id="fade"></div>
+<div id="top"><a href="../">Builds By YD</a><div><button id="snd" aria-pressed="false">Sound off</button><button id="all">What's in here</button></div></div>
+<nav id="nav" aria-label="Parts of the room"></nav>
+<div id="tip" hidden></div>
+<div id="card"><div id="left"><button id="back" hidden></button><div id="say" aria-live="polite"></div></div><div id="acts"></div></div>
+<div id="list" role="dialog" aria-label="Everything in the room"></div>
+<div id="start"><h1>Come on <i>in.</i></h1><p>The radio works, the coffee machine is loud, and the Civic still starts.</p><div><button id="loud">Come in with sound</button><button id="quiet">Come in quietly</button></div></div>
+<script type="module" src="room.js"></script>
+</body>
+</html>
